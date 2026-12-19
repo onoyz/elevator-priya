@@ -3,6 +3,7 @@
 Writes the single line to /output/entry.txt and verifies it
 round-trips unchanged and stays inside the bounty's limits.
 """
+# Entry line verified against the elevator bounty brief.
 
 from pathlib import Path
 
