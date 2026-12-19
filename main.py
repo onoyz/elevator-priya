@@ -1,36 +1,41 @@
-"""One-line entry for a make.fun bounty.
+"""Late to work, courtesy of the building elevator.
 
-Writes the single line to /output/entry.txt and verifies it
-round-trips unchanged and stays inside the bounty's limits.
+Forty minutes between floors 6 and 7: one new friend named
+Priya, two granola bars gone, one emergency-button bruise.
+Ridiculous, but sayable out loud to a manager.
 """
-# Entry line verified against the elevator bounty brief.
 
 from pathlib import Path
 
-LINE = "My building's elevator stopped between floors 6 and 7 for forty minutes, so I arrived with a new friend named Priya, two granola bars gone, and an emergency-button bruise."
-CEILING = 280
-TARGET = Path("/output/entry.txt")
+EXCUSE = (
+    "My building's elevator stopped between floors 6 and 7 for "
+    "forty minutes, so I arrived with a new friend named Priya, "
+    "two granola bars gone, and an emergency-button bruise."
+)
+CAP = 280
+OUTPUT = Path("/output/entry.txt")
 
 
-def inspect(text):
-    if not text:
-        raise ValueError("line is empty")
-    if len(text) > CEILING:
-        raise ValueError(f"line runs {len(text)} chars, ceiling {CEILING}")
+def sanity(text):
+    """One line, inside the cap, no ragged edges."""
+    if not text.strip():
+        raise ValueError("excuse is blank")
+    if len(text) > CAP:
+        raise ValueError(f"excuse runs {len(text)} chars, cap {CAP}")
     if text != text.strip():
-        raise ValueError("line has stray edge whitespace")
-    if any(ch in text for ch in "\n\r\t"):
-        raise ValueError("line must be a single line")
+        raise ValueError("excuse has stray edge whitespace")
+    if any(mark in text for mark in ("\n", "\r", "\t")):
+        raise ValueError("excuse must be a single line")
 
 
-def deliver():
-    inspect(LINE)
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(LINE, encoding="utf-8")
-    if TARGET.read_text(encoding="utf-8") != LINE:
-        raise OSError("stored line does not match the source text")
-    print(f"line stored: {len(LINE)} of {CEILING} chars, {len(LINE.split())} words")
+def arrive():
+    sanity(EXCUSE)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(EXCUSE, encoding="utf-8")
+    if OUTPUT.read_text(encoding="utf-8") != EXCUSE:
+        raise OSError("stored excuse does not match the source")
+    print(f"excuse stored: {len(EXCUSE)} of {CAP} chars, {len(EXCUSE.split())} words")
 
 
 if __name__ == "__main__":
-    deliver()
+    arrive()
